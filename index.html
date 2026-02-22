@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RoachCoach</title>
+    <meta name="description" content="Find the best food trucks near you.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <meta name="theme-color" content="#1a202c">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        roach: {
+                            dark: '#1a1a1a',
+                            DEFAULT: '#2d2d2d',
+                            accent: '#f2780d', // Orange from the stitch project prompt
+                            light: '#4a4a4a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-roach-dark text-white h-screen w-screen overflow-hidden flex flex-col" x-data="app()">
+
+    <!-- Map Container -->
+    <div id="map" class="flex-grow w-full h-full z-0"></div>
+
+    <!-- Overlay UI -->
+    <div class="absolute bottom-0 left-0 w-full p-4 z-10 pointer-events-none">
+        <div class="pointer-events-auto flex justify-end mb-4">
+             <button @click="locateUser()" class="bg-roach-accent text-white p-3 rounded-full shadow-lg hover:bg-orange-600 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                </svg>
+             </button>
+        </div>
+
+        <div class="pointer-events-auto bg-roach shadow-xl rounded-t-2xl p-6 border-t border-roach-light">
+             <h1 class="text-xl font-bold mb-2">RoachCoach</h1>
+             <p class="text-gray-400 text-sm mb-4">Find your next meal on wheels.</p>
+             <div class="flex gap-2 overflow-x-auto pb-2">
+                 <!-- Placeholder for truck list or categories -->
+                 <div class="shrink-0 bg-roach-light p-3 rounded-lg w-32 h-20 flex items-center justify-center">
+                     <span class="text-xs text-gray-300">Loading...</span>
+                 </div>
+             </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (Compat for easier Alpine integration usually, but modular is fine too. Using modular here but will need setup in app.js) -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

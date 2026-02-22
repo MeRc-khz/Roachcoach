@@ -1,0 +1,28 @@
+/* Custom styles to supplement Tailwind */
+body {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#map {
+    width: 100%;
+    height: 100vh;
+    /* Fallback */
+    height: 100dvh;
+    /* Dynamic viewport height for mobile */
+    z-index: 1;
+}
+
+.leaflet-control-attribution {
+    font-size: 8px !important;
+    opacity: 0.6;
+}
+
+/* Custom scrollbar for horizontal lists */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
